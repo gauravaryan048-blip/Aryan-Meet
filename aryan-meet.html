@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aryan Meet — pull up a chair</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E2426;
+    --ink-2:#15343A;
+    --ink-3:#1B3F44;
+    --paper:#FBF5E9;
+    --paper-2:#F1E6CE;
+    --amber:#E8A33D;
+    --amber-bright:#F4BE6B;
+    --coral:#E2603F;
+    --moss:#6B8F71;
+    --cream:#F5EEDF;
+    --cream-dim:rgba(245,238,223,0.62);
+    --line:rgba(245,238,223,0.14);
+    --line-strong:rgba(245,238,223,0.28);
+    --ink-text:#13201D;
+    --shadow:0 18px 50px rgba(5,15,16,0.35);
+    --radius:18px;
+    --display:'Fraunces',Georgia,serif;
+    --body:'Archivo',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;}}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--body);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--amber);color:var(--ink-text);}
+  a{color:inherit;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+  input{font-family:inherit;}
+  :focus-visible{outline:2px solid var(--amber-bright);outline-offset:3px;border-radius:4px;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  /* ---------- texture ---------- */
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(14,36,38,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 0;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:0.01em;
+  }
+  .brand-mark{
+    width:30px;height:30px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--amber-bright), var(--amber) 60%, var(--coral) 130%);
+    display:inline-block;flex:none;
+    box-shadow:0 0 0 3px rgba(232,163,61,0.18);
+  }
+  .nav-links{display:flex;align-items:center;gap:28px;}
+  .nav-links a{font-size:0.95rem;color:var(--cream-dim);text-decoration:none;}
+  .nav-links a:hover{color:var(--cream);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 22px;border-radius:999px;
+    font-size:0.92rem;font-weight:600;letter-spacing:0.01em;
+    transition:transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary{background:var(--amber);color:#1B1304;box-shadow:0 8px 22px rgba(232,163,61,0.28);}
+  .btn-primary:hover{background:var(--amber-bright);transform:translateY(-1px);}
+  .btn-ghost{border:1px solid var(--line-strong);color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber-bright);}
+  .btn-sm{padding:8px 16px;font-size:0.84rem;}
+  .btn:active{transform:translateY(0);}
+  .btn:disabled{opacity:0.45;cursor:not-allowed;transform:none;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;padding:96px 0 80px;
+    background:
+      radial-gradient(ellipse 60% 50% at 78% 12%, rgba(232,163,61,0.16), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 90%, rgba(107,143,113,0.12), transparent 60%);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;
+  }
+  @media (max-width:880px){.hero-grid{grid-template-columns:1fr;gap:48px;}}
+  .eyebrow{
+    font-family:var(--mono);font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--amber-bright);display:flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--moss);box-shadow:0 0 0 4px rgba(107,143,113,0.18);animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+  h1{
+    font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,5.6vw,4.4rem);
+    line-height:1.02;letter-spacing:-0.01em;color:var(--cream);
+  }
+  h1 em{font-style:italic;font-weight:500;color:var(--amber-bright);}
+  .hero p.lede{
+    margin-top:22px;font-size:1.14rem;color:var(--cream-dim);max-width:480px;line-height:1.6;
+  }
+
+  .join-card{
+    margin-top:36px;background:var(--paper);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);color:var(--ink-text);max-width:460px;
+  }
+  .join-tabs{display:flex;gap:6px;background:var(--paper-2);border-radius:999px;padding:4px;margin-bottom:18px;}
+  .join-tab{flex:1;text-align:center;padding:9px 0;border-radius:999px;font-weight:600;font-size:0.88rem;color:#6b5b3e;transition:all 0.15s ease;}
+  .join-tab.active{background:var(--ink);color:var(--cream);}
+  .field{margin-bottom:13px;}
+  .field label{display:block;font-size:0.78rem;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;color:#7a6c4d;margin-bottom:6px;}
+  .field input{
+    width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e3d6b3;
+    background:#fffdf8;font-size:0.96rem;color:var(--ink-text);
+  }
+  .field input:focus-visible{outline:2px solid var(--amber);outline-offset:0;border-color:var(--amber);}
+  .field-row{display:flex;gap:10px;}
+  .field-row .field{flex:1;}
+  .join-card .btn-primary{width:100%;justify-content:center;margin-top:6px;padding:13px;font-size:0.98rem;}
+  .join-hint{font-size:0.8rem;color:#8a7c5c;margin-top:10px;line-height:1.5;}
+  .join-error{font-size:0.82rem;color:#9c3b22;margin-top:8px;display:none;font-weight:600;}
+
+  /* orbit */
+  .orbit-wrap{position:relative;height:420px;display:flex;align-items:center;justify-content:center;}
+  @media (max-width:880px){.orbit-wrap{height:300px;}}
+  .orbit-table{
+    width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle at 40% 30%, #2A4D4F, var(--ink-3) 70%);
+    box-shadow:inset 0 0 0 1px var(--line), 0 30px 60px rgba(0,0,0,0.4);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;color:var(--cream-dim);text-align:center;
+  }
+  .orbit-ring{
+    position:absolute;border:1px dashed var(--line-strong);border-radius:50%;
+    animation:spin 38s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce){.orbit-ring{animation:none;}}
+  .orbit-ring.r1{width:300px;height:300px;}
+  .orbit-ring.r2{width:380px;height:380px;animation-duration:54s;animation-direction:reverse;}
+  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  .seat{
+    position:absolute;width:46px;height:46px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-weight:600;font-size:0.95rem;color:#1B1304;
+    box-shadow:0 8px 18px rgba(0,0,0,0.35);
+  }
+  .seat.s1{top:6px;left:50%;transform:translate(-50%,0);background:var(--amber-bright);}
+  .seat.s2{top:38%;right:-2px;background:var(--moss);color:#0c1a10;}
+  .seat.s3{bottom:14%;left:6%;background:var(--coral);color:#fff;}
+  .seat.s4{bottom:0;left:48%;background:#D9CBA3;}
+  .seat::after{
+    content:'';position:absolute;bottom:-2px;right:-2px;width:11px;height:11px;border-radius:50%;
+    background:var(--moss);border:2px solid var(--ink);
+  }
+
+  /* ---------- agenda / features ---------- */
+  .section{padding:90px 0;}
+  .section-head{max-width:560px;margin-bottom:52px;}
+  .section-label{font-family:var(--mono);font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--amber-bright);margin-bottom:14px;}
+  .section-head h2{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.12;color:var(--cream);}
+  .section-head p{margin-top:14px;color:var(--cream-dim);font-size:1.04rem;}
+
+  .agenda{border-top:1px solid var(--line);}
+  .agenda-item{
+    display:grid;grid-template-columns:90px 1fr 1.1fr;gap:28px;
+    padding:30px 0;border-bottom:1px solid var(--line);align-items:start;
+    opacity:0;transform:translateY(16px);transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .agenda-item.in-view{opacity:1;transform:translateY(0);}
+  @media (max-width:760px){.agenda-item{grid-template-columns:50px 1fr;}.agenda-item .agenda-tool{grid-column:2;margin-top:6px;}}
+  .agenda-num{font-family:var(--mono);font-size:0.95rem;color:var(--amber-bright);padding-top:3px;}
+  .agenda-main h3{font-family:var(--display);font-weight:600;font-size:1.32rem;color:var(--cream);margin-bottom:8px;}
+  .agenda-main p{color:var(--cream-dim);font-size:0.97rem;max-width:380px;}
+  .agenda-tool{
+    font-family:var(--mono);font-size:0.78rem;color:#A9C2A3;background:rgba(107,143,113,0.1);
+    border:1px solid rgba(107,143,113,0.28);border-radius:10px;padding:11px 14px;align-self:start;
+  }
+  .agenda-tool b{color:var(--moss);}
+
+  /* ---------- toolkit strip ---------- */
+  .toolkit{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .toolkit-row{display:flex;flex-wrap:wrap;gap:14px;padding:38px 0;}
+  .toolkit-chip{
+    font-family:var(--mono);font-size:0.82rem;color:var(--cream-dim);
+    border:1px solid var(--line-strong);border-radius:999px;padding:9px 16px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .toolkit-chip .sw{width:7px;height:7px;border-radius:50%;background:var(--amber);}
+
+  /* ---------- room app ---------- */
+  #room-app{background:var(--ink-2);border-top:1px solid var(--line);padding:80px 0 100px;}
+  .room-shell{
+    background:var(--ink);border:1px solid var(--line-strong);border-radius:22px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .room-topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:16px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap;
+  }
+  .room-code-pill{
+    font-family:var(--mono);font-size:0.84rem;background:var(--ink-3);border:1px solid var(--line-strong);
+    border-radius:999px;padding:7px 14px;display:flex;align-items:center;gap:10px;color:var(--amber-bright);
+  }
+  .room-code-pill button{color:var(--cream-dim);font-size:0.78rem;text-decoration:underline;}
+  .security-badge{display:flex;align-items:center;gap:7px;font-size:0.8rem;color:var(--moss);font-family:var(--mono);}
+  .room-body{display:grid;grid-template-columns:1fr 320px;min-height:520px;}
+  @media (max-width:880px){.room-body{grid-template-columns:1fr;}}
+
+  .stage{padding:20px;display:flex;flex-direction:column;gap:14px;}
+  .video-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;flex:1;
+  }
+  .tile{
+    position:relative;background:#081617;border-radius:14px;overflow:hidden;
+    aspect-ratio:4/3;border:1px solid var(--line);
+  }
+  .tile video{width:100%;height:100%;object-fit:cover;display:block;background:#081617;}
+  .tile .tile-label{
+    position:absolute;bottom:10px;left:10px;font-size:0.78rem;font-family:var(--mono);
+    background:rgba(8,22,23,0.7);padding:5px 10px;border-radius:8px;display:flex;align-items:center;gap:6px;
+  }
+  .tile .tile-label .st{width:6px;height:6px;border-radius:50%;background:var(--moss);}
+  .tile .tile-label .st.bad{background:var(--coral);}
+  .tile .tile-label .st.wait{background:var(--amber);}
+  .tile.placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--cream-dim);font-size:0.84rem;}
+  .tile.placeholder .avatar{
+    width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-weight:600;font-size:1.3rem;color:#1B1304;background:var(--amber-bright);
+  }
+  .tile.mine{border-color:var(--amber);}
+
+  .controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding-top:6px;}
+  .ctrl-btn{
+    width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:var(--ink-3);border:1px solid var(--line-strong);transition:background 0.15s ease;font-size:1.05rem;
+  }
+  .ctrl-btn:hover{background:#234B50;}
+  .ctrl-btn.off{background:var(--coral);border-color:var(--coral);}
+  .ctrl-btn.leave{background:var(--coral);border-color:var(--coral);width:auto;padding:0 20px;border-radius:24px;font-family:var(--body);font-weight:600;font-size:0.88rem;gap:8px;}
+
+  .side{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;}
+  @media (max-width:880px){.side{border-left:none;border-top:1px solid var(--line);}}
+  .side-tabs{display:flex;border-bottom:1px solid var(--line);}
+  .side-tab{flex:1;padding:13px 0;text-align:center;font-size:0.82rem;font-weight:600;color:var(--cream-dim);border-bottom:2px solid transparent;}
+  .side-tab.active{color:var(--amber-bright);border-color:var(--amber);}
+  .side-panel{flex:1;display:none;flex-direction:column;min-height:0;}
+  .side-panel.active{display:flex;}
+
+  /* chat */
+  .chat-list{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;max-height:380px;}
+  .chat-msg{font-size:0.86rem;line-height:1.45;}
+  .chat-msg .who{font-family:var(--mono);font-size:0.72rem;color:var(--amber-bright);display:flex;gap:8px;}
+  .chat-msg .who time{color:var(--cream-dim);}
+  .chat-empty{padding:30px 16px;text-align:center;color:var(--cream-dim);font-size:0.85rem;}
+  .chat-input-row{display:flex;gap:8px;padding:14px;border-top:1px solid var(--line);}
+  .chat-input-row input{
+    flex:1;background:var(--ink-3);border:1px solid var(--line-strong);border-radius:10px;
+    padding:10px 12px;color:var(--cream);font-size:0.86rem;
+  }
+  .chat-input-row button{background:var(--amber);color:#1B1304;border-radius:10px;padding:0 16px;font-weight:600;font-size:0.86rem;}
+
+  /* whiteboard */
+  .board-wrap{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:0;}
+  .board-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .swatch{width:22px;height:22px;border-radius:50%;border:2px solid transparent;}
+  .swatch.active{border-color:var(--cream);}
+  #boardCanvas{
+    width:100%;height:260px;background:#FBF5E9;border-radius:12px;cursor:crosshair;touch-action:none;
+  }
+  .board-tools input[type=range]{width:70px;}
+
+  /* files */
+  .files-wrap{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;max-height:380px;}
+  .file-drop{
+    border:1.5px dashed var(--line-strong);border-radius:12px;padding:18px;text-align:center;
+    font-size:0.82rem;color:var(--cream-dim);
+  }
+  .file-drop b{color:var(--amber-bright);cursor:pointer;}
+  .file-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink-3);border-radius:10px;padding:10px 12px;font-size:0.82rem;}
+  .file-row .meta{overflow:hidden;}
+  .file-row .meta .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px;}
+  .file-row .meta .sub{color:var(--cream-dim);font-family:var(--mono);font-size:0.72rem;}
+
+  /* people */
+  .people-wrap{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;}
+  .person-row{display:flex;align-items:center;gap:10px;font-size:0.88rem;}
+  .person-row .av{width:30px;height:30px;border-radius:50%;background:var(--amber-bright);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;color:#1B1304;font-size:0.85rem;flex:none;}
+  .person-row .st{width:8px;height:8px;border-radius:50%;background:var(--moss);margin-left:auto;}
+
+  .room-status-line{font-size:0.82rem;color:var(--cream-dim);padding:0 22px 16px;font-family:var(--mono);}
+  .room-status-line.warn{color:var(--amber-bright);}
+
+  /* ---------- footer ---------- */
+  footer{padding:50px 0;border-top:1px solid var(--line);}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .foot-row p{color:var(--cream-dim);font-size:0.85rem;}
+  .foot-note{font-family:var(--mono);font-size:0.76rem;color:var(--cream-dim);margin-top:6px;max-width:560px;line-height:1.6;}
+
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand"><span class="brand-mark"></span> Aryan Meet</div>
+      <div class="nav-links">
+        <a href="#agenda">Agenda</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#room-app">The room</a>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="document.getElementById('room-app').scrollIntoView({behavior:'smooth'})">Open a room</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> live · encrypted in transit · no installs</div>
+      <h1>Pull up a<br><em>chair.</em></h1>
+      <p class="lede">Aryan Meet puts your team's call, screens, files, and a shared whiteboard in one room — real peer‑to‑peer video, no app to download.</p>
+
+      <div class="join-card">
+        <div class="join-tabs">
+          <button class="join-tab active" id="tabJoin" onclick="setJoinTab('join')">Join a room</button>
+          <button class="join-tab" id="tabStart" onclick="setJoinTab('start')">Start a room</button>
+        </div>
+
+        <div class="field">
+          <label for="nameInput">Your name</label>
+          <input id="nameInput" type="text" maxlength="24" placeholder="e.g. Aryan">
+        </div>
+
+        <div id="joinFields">
+          <div class="field">
+            <label for="codeInput">Room code</label>
+            <input id="codeInput" type="text" maxlength="8" placeholder="e.g. 7K2QXN" style="font-family:var(--mono);letter-spacing:0.06em;text-transform:uppercase;">
+          </div>
+          <div class="field" id="joinPwField">
+            <label for="joinPwInput">Room password (if the host set one)</label>
+            <input id="joinPwInput" type="password" placeholder="Leave blank if none">
+          </div>
+        </div>
+
+        <div id="startFields" class="hidden">
+          <div class="field">
+            <label for="startPwInput">Set a room password (optional)</label>
+            <input id="startPwInput" type="password" placeholder="Anyone with this room's code will also need this">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="enterBtn" onclick="handleEnterRoom()">Join room →</button>
+        <div class="join-error" id="joinError"></div>
+        <p class="join-hint">Your camera and mic only turn on once you're in the room, and only with your permission.</p>
+      </div>
+    </div>
+
+    <div class="orbit-wrap">
+      <div class="orbit-ring r1"></div>
+      <div class="orbit-ring r2"></div>
+      <div class="orbit-table">YOUR<br>ROOM</div>
+      <div class="seat s1">A</div>
+      <div class="seat s2">R</div>
+      <div class="seat s3">Y</div>
+      <div class="seat s4">N</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENDA / FEATURES ================= -->
+<section class="section" id="agenda">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-label">Today's agenda</div>
+      <h2>Everything one room needs, nothing it doesn't.</h2>
+      <p>Six items, same as any good meeting — except this agenda is the product.</p>
+    </div>
+
+    <div class="agenda">
+      <div class="agenda-item">
+        <div class="agenda-num">01</div>
+        <div class="agenda-main"><h3>Talk face to face</h3><p>Multi‑person video calling, browser to browser — open a room and see everyone who joins.</p></div>
+        <div class="agenda-tool">Built on <b>WebRTC</b> — media never touches a server, only the two browsers.</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">02</div>
+        <div class="agenda-main"><h3>Show your screen</h3><p>Swap your camera for your screen mid‑call, for walkthroughs, reviews, or slides.</p></div>
+        <div class="agenda-tool">Uses the browser's <b>Screen Capture API</b>, no extension needed.</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">03</div>
+        <div class="agenda-main"><h3>Hand off a file</h3><p>Drop a file in the room and anyone in it can pick it up — no email thread required.</p></div>
+        <div class="agenda-tool">Stored against the <b>room code</b>, fetched on demand.</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-main"><h3>Sketch it out</h3><div class="agenda-num" style="display:none"></div><p>A shared whiteboard for the moment words aren't enough — diagrams, arrows, quick math.</p></div>
+        <div class="agenda-num">04</div>
+        <div class="agenda-tool">Canvas strokes sync to everyone in the room.</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">05</div>
+        <div class="agenda-main"><h3>Keep it private</h3><p>Calls are end‑to‑end encrypted between the two browsers on the call, by design of the protocol itself.</p></div>
+        <div class="agenda-tool"><b>DTLS‑SRTP</b> encryption, enforced by the browser — not optional, not configurable off.</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">06</div>
+        <div class="agenda-main"><h3>Know who's in the room</h3><p>Set a password when you start a room, and only people who have it can get in.</p></div>
+        <div class="agenda-tool">Password is hashed with <b>SHA‑256</b> before it's ever stored.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOOLKIT ================= -->
+<section class="toolkit" id="toolkit">
+  <div class="wrap">
+    <div style="padding-top:38px;">
+      <div class="section-label">Under the hood</div>
+    </div>
+    <div class="toolkit-row" style="padding-top:0;">
+      <span class="toolkit-chip"><span class="sw"></span>WebRTC — camera, mic &amp; screen, peer to peer</span>
+      <span class="toolkit-chip"><span class="sw"></span>Live signaling channel — pairs up browsers in a room</span>
+      <span class="toolkit-chip"><span class="sw"></span>Secure storage backend — auth, files &amp; chat history</span>
+      <span class="toolkit-chip"><span class="sw"></span>SHA‑256 — room password hashing</span>
+      <span class="toolkit-chip"><span class="sw"></span>STUN — NAT traversal for direct connections</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROOM APP ================= -->
+<section id="room-app">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-label">The room</div>
+      <h2>This part actually runs.</h2>
+      <p>Fill in the card up top and you'll land here, live.</p>
+    </div>
+
+    <div class="room-shell">
+      <div id="lobbyState" style="padding:60px 30px;text-align:center;color:var(--cream-dim);">
+        <p style="font-family:var(--mono);font-size:0.85rem;">No active room yet — use the card at the top of the page to join or start one.</p>
+      </div>
+
+      <div id="liveRoom" class="hidden">
+        <div class="room-topbar">
+          <div class="room-code-pill">
+            ROOM <strong id="roomCodeDisplay" style="letter-spacing:0.08em;"></strong>
+            <button onclick="copyRoomLink()">copy link</button>
+          </div>
+          <div class="security-badge"><span>🔒</span> <span id="callSecurityNote">Camera/mic encrypted browser‑to‑browser (DTLS‑SRTP)</span></div>
+        </div>
+
+        <div class="room-body">
+          <div class="stage">
+            <div class="video-grid" id="videoGrid"></div>
+            <div class="controls">
+              <button class="ctrl-btn" id="btnMic" onclick="toggleMic()" title="Mute/unmute">🎙️</button>
+              <button class="ctrl-btn" id="btnCam" onclick="toggleCam()" title="Camera on/off">🎥</button>
+              <button class="ctrl-btn" id="btnShare" onclick="toggleScreenShare()" title="Share screen">🖥️</button>
+              <button class="ctrl-btn leave" onclick="leaveRoom()">Leave room</button>
+            </div>
+          </div>
+
+          <div class="side">
+            <div class="side-tabs">
+              <button class="side-tab active" data-tab="chat" onclick="setSideTab('chat')">Chat</button>
+              <button class="side-tab" data-tab="board" onclick="setSideTab('board')">Board</button>
+              <button class="side-tab" data-tab="files" onclick="setSideTab('files')">Files</button>
+              <button class="side-tab" data-tab="people" onclick="setSideTab('people')">People</button>
+            </div>
+
+            <div class="side-panel active" data-panel="chat">
+              <div class="chat-list" id="chatList"><div class="chat-empty">No messages yet. Say hello.</div></div>
+              <div class="chat-input-row">
+                <input id="chatInput" type="text" placeholder="Message the room…" onkeydown="if(event.key==='Enter')sendChat()">
+                <button onclick="sendChat()">Send</button>
+              </div>
+            </div>
+
+            <div class="side-panel" data-panel="board">
+              <div class="board-wrap">
+                <div class="board-tools">
+                  <span class="swatch active" style="background:#13201D" onclick="setBoardColor('#13201D',this)"></span>
+                  <span class="swatch" style="background:#E2603F" onclick="setBoardColor('#E2603F',this)"></span>
+                  <span class="swatch" style="background:#6B8F71" onclick="setBoardColor('#6B8F71',this)"></span>
+                  <span class="swatch" style="background:#3D6FE8" onclick="setBoardColor('#3D6FE8',this)"></span>
+                  <input type="range" min="1" max="10" value="3" id="boardWidth">
+                  <button class="btn btn-ghost btn-sm" onclick="clearBoard()">Clear</button>
+                </div>
+                <canvas id="boardCanvas"></canvas>
+              </div>
+            </div>
+
+            <div class="side-panel" data-panel="files">
+              <div class="files-wrap">
+                <div class="file-drop">
+                  <input type="file" id="fileInput" class="hidden" onchange="handleFilePick(event)">
+                  <b onclick="document.getElementById('fileInput').click()">Choose a file</b> to share · up to 1.5&nbsp;MB
+                </div>
+                <div id="filesList"></div>
+              </div>
+            </div>
+
+            <div class="side-panel" data-panel="people">
+              <div class="people-wrap" id="peopleList"></div>
+            </div>
+          </div>
+        </div>
+        <div class="room-status-line" id="statusLine">Connecting…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="brand" style="font-size:1.05rem;"><span class="brand-mark" style="width:22px;height:22px;"></span> Aryan Meet</div>
+      <p>Built for Task 4 — real‑time communication, end to end.</p>
+    </div>
+    <p class="foot-note">Video, audio and screen share run directly between browsers and are encrypted by WebRTC itself (DTLS‑SRTP). Chat, the whiteboard and shared files travel through this app's storage backend over HTTPS — convenient for syncing a room, but not end‑to‑end encrypted the way the call is. There's no TURN relay behind this demo, so a connection between two very restrictive networks may not complete.</p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+   ARYAN MEET — client logic
+   Real WebRTC audio/video/screen-share between browsers in the same room.
+   Signaling, chat, whiteboard sync and file sharing all ride on the
+   artifact's shared key-value storage (polled), so two different people
+   opening this page can actually find each other and connect.
+   ========================================================================= */
+
+const STUN_SERVERS = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
+const POLL_PEERS_MS = 2500, POLL_INBOX_MS = 1500, POLL_CHAT_MS = 2200, POLL_BOARD_MS = 1700, POLL_FILES_MS = 3200;
+const STALE_PEER_MS = 13000, HEARTBEAT_MS = 4000;
+
+const state = {
+  name: '', roomCode: '', peerId: '', passwordHash: null, isHost: false,
+  localStream: null, screenStream: null, camTrackBackup: null,
+  audioOn: true, videoOn: true, sharing: false,
+  connections: new Map(),     // peerId -> RTCPeerConnection
+  remoteStreams: new Map(),   // peerId -> MediaStream
+  peers: {},                  // peerId -> {name, ts}
+  knownPeerIds: new Set(),
+  timers: [],
+  lastInboxTs: 0,
+  chatSeen: new Set(),
+  boardSig: '',
+  boardColor: '#13201D', boardWidth: 3,
+  filesSeen: new Set(),
+};
+
+function uid(){ try{ return crypto.randomUUID(); }catch(e){ return 'p'+Math.random().toString(36).slice(2)+Date.now(); } }
+function roomCodeGen(){
+  const chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  let s=''; for(let i=0;i<6;i++) s+=chars[Math.floor(Math.random()*chars.length)];
+  return s;
+}
+async function sha256Hex(text){
+  const buf = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function fmtBytes(n){ if(n<1024) return n+' B'; if(n<1048576) return (n/1024).toFixed(1)+' KB'; return (n/1048576).toFixed(1)+' MB'; }
+function fmtTime(ts){ const d=new Date(ts); return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0'); }
+function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+async function storeGet(key, shared){
+  try{ const r = await window.storage.get(key, shared); return r ? r.value : null; }catch(e){ return null; }
+}
+async function storeSet(key, value, shared){
+  try{ return await window.storage.set(key, value, shared); }catch(e){ return null; }
+}
+async function storeDelete(key, shared){
+  try{ return await window.storage.delete(key, shared); }catch(e){ return null; }
+}
+
+/* ---------------- landing card tabs ---------------- */
+function setJoinTab(which){
+  document.getElementById('tabJoin').classList.toggle('active', which==='join');
+  document.getElementById('tabStart').classList.toggle('active', which==='start');
+  document.getElementById('joinFields').classList.toggle('hidden', which==='start');
+  document.getElementById('startFields').classList.toggle('hidden', which==='join');
+  document.getElementById('enterBtn').textContent = which==='start' ? 'Start room →' : 'Join room →';
+  document.getElementById('enterBtn').dataset.mode = which;
+}
+document.getElementById('enterBtn').dataset.mode = 'join';
+
+function showJoinError(msg){
+  const el = document.getElementById('joinError');
+  el.textContent = msg; el.style.display = msg ? 'block' : 'none';
+}
+
+/* ---------------- scroll reveal for agenda ---------------- */
+const revealObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view'); });
+},{threshold:0.15});
+document.querySelectorAll('.agenda-item').forEach(el=>revealObs.observe(el));
+
+/* ---------------- entering a room ---------------- */
+async function handleEnterRoom(){
+  showJoinError('');
+  const name = document.getElementById('nameInput').value.trim();
+  if(!name){ showJoinError('Tell us your name first.'); return; }
+  const mode = document.getElementById('enterBtn').dataset.mode;
+  const btn = document.getElementById('enterBtn');
+  btn.disabled = true; btn.textContent = 'Connecting…';
+
+  try{
+    let code, password;
+    if(mode === 'start'){
+      code = (document.getElementById('codeInput').value.trim() || roomCodeGen()).toUpperCase();
+      password = document.getElementById('startPwInput').value;
+      const meta = { passwordHash: password ? await sha256Hex(password) : null, host: name, createdAt: Date.now() };
+      const existing = await storeGet('room:'+code+':meta', true);
+      if(!existing) await storeSet('room:'+code+':meta', JSON.stringify(meta), true);
+      state.passwordHash = meta.passwordHash;
+    } else {
+      code = document.getElementById('codeInput').value.trim().toUpperCase();
+      if(!code){ showJoinError('Enter a room code, or switch to "Start a room".'); btn.disabled=false; setJoinTab('join'); return; }
+      const metaRaw = await storeGet('room:'+code+':meta', true);
+      if(metaRaw){
+        const meta = JSON.parse(metaRaw);
+        if(meta.passwordHash){
+          const pw = document.getElementById('joinPwInput').value;
+          const hash = pw ? await sha256Hex(pw) : null;
+          if(hash !== meta.passwordHash){ showJoinError('That password is wrong for room '+code+'.'); btn.disabled=false; btn.textContent='Join room →'; return; }
+        }
+        state.passwordHash = meta.passwordHash;
+      } else {
+        // room code not used yet — create it now
+        await storeSet('room:'+code+':meta', JSON.stringify({ passwordHash:null, host:name, createdAt:Date.now() }), true);
+      }
+    }
+
+    state.name = name;
+    state.roomCode = code;
+    state.peerId = uid();
+    document.getElementById('lobbyState').classList.add('hidden');
+    document.getElementById('liveRoom').classList.remove('hidden');
+    document.getElementById('roomCodeDisplay').textContent = code;
+    document.getElementById('room-app').scrollIntoView({behavior:'smooth'});
+    await startRoom();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = mode==='start' ? 'Start room →' : 'Join room →';
+  }
+}
+
+function copyRoomLink(){
+  const text = state.roomCode + (state.passwordHash ? ' (password required)' : '');
+  navigator.clipboard?.writeText(state.roomCode).catch(()=>{});
+  setStatus('Room code "'+state.roomCode+'" copied. Share it with whoever should join.');
+}
+
+/* ---------------- room lifecycle ---------------- */
+async function startRoom(){
+  setStatus('Asking your browser for camera and mic…');
+  try{
+    state.localStream = await navigator.mediaDevices.getUserMedia({ video:true, audio:true });
+  } catch(e){
+    setStatus('Camera/mic permission was not granted — you can still chat, share files and use the board. (' + e.message + ')', true);
+    state.localStream = new MediaStream();
+  }
+  renderLocalTile();
+  resizeBoardCanvas();
+  initBoard();
+
+  state.timers.push(setInterval(heartbeat, HEARTBEAT_MS));
+  heartbeat();
+  state.timers.push(setInterval(pollPeers, POLL_PEERS_MS));
+  pollPeers();
+  state.timers.push(setInterval(pollInbox, POLL_INBOX_MS));
+  pollInbox();
+  state.timers.push(setInterval(pollChat, POLL_CHAT_MS));
+  pollChat();
+  state.timers.push(setInterval(pollBoard, POLL_BOARD_MS));
+  pollBoard();
+  state.timers.push(setInterval(pollFiles, POLL_FILES_MS));
+  pollFiles();
+
+  setStatus('In the room as ' + state.name + '. Waiting for others to join…');
+}
+
+function setStatus(msg, warn){
+  const el = document.getElementById('statusLine');
+  el.textContent = msg;
+  el.classList.toggle('warn', !!warn);
+}
+
+function renderLocalTile(){
+  let tile = document.getElementById('tile-local');
+  if(!tile){
+    tile = document.createElement('div');
+    tile.className = 'tile mine';
+    tile.id = 'tile-local';
+    tile.innerHTML = '<video id="vid-local" autoplay playsinline muted></video><div class="tile-label"><span class="st"></span><span>'+esc(state.name)+' (you)</span></div>';
+    document.getElementById('videoGrid').prepend(tile);
+  }
+  document.getElementById('vid-local').srcObject = state.localStream;
+}
+
+function ensureRemoteTile(peerId, name){
+  let tile = document.getElementById('tile-'+peerId);
+  if(!tile){
+    tile = document.createElement('div');
+    tile.className = 'tile';
+    tile.id = 'tile-'+peerId;
+    tile.innerHTML = '<div class="tile-placeholder-inner" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--cream-dim);font-size:0.84rem;">'
+      + '<div class="avatar" style="width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:1.3rem;color:#1B1304;background:var(--amber-bright);">'+esc((name||'?')[0].toUpperCase())+'</div>'
+      + '<span>connecting…</span></div>'
+      + '<video id="vid-'+peerId+'" autoplay playsinline class="hidden"></video>'
+      + '<div class="tile-label"><span class="st wait" id="st-'+peerId+'"></span><span>'+esc(name||'Guest')+'</span></div>';
+    document.getElementById('videoGrid').appendChild(tile);
+  }
+  return tile;
+}
+function attachRemoteStream(peerId, stream){
+  const tile = ensureRemoteTile(peerId, state.peers[peerId]?.name);
+  const inner = tile.querySelector('.tile-placeholder-inner');
+  const video = tile.querySelector('video');
+  if(inner) inner.remove();
+  video.classList.remove('hidden');
+  video.srcObject = stream;
+  const st = document.getElementById('st-'+peerId);
+  if(st){ st.classList.remove('wait','bad'); }
+}
+function setTileState(peerId, kind){
+  const st = document.getElementById('st-'+peerId);
+  if(!st) return;
+  st.classList.remove('wait','bad');
+  if(kind==='bad') st.classList.add('bad');
+  if(kind==='wait') st.classList.add('wait');
+}
+function removeRemoteTile(peerId){
+  document.getElementById('tile-'+peerId)?.remove();
+}
+
+/* ---------------- presence / heartbeat ---------------- */
+async function heartbeat(){
+  const raw = await storeGet('room:'+state.roomCode+':peers', true);
+  let map = {};
+  try{ map = raw ? JSON.parse(raw) : {}; }catch(e){ map = {}; }
+  map[state.peerId] = { name: state.name, ts: Date.now() };
+  // drop very stale entries while we're here
+  for(const pid of Object.keys(map)){
+    if(pid !== state.peerId && Date.now() - map[pid].ts > STALE_PEER_MS) delete map[pid];
+  }
+  await storeSet('room:'+state.roomCode+':peers', JSON.stringify(map), true);
+}
+
+async function pollPeers(){
+  const raw = await storeGet('room:'+state.roomCode+':peers', true);
+  let map = {};
+  try{ map = raw ? JSON.parse(raw) : {}; }catch(e){ map = {}; }
+  state.peers = map;
+  renderPeopleList();
+
+  const now = Date.now();
+  const activeIds = Object.keys(map).filter(pid => pid !== state.peerId && now - map[pid].ts <= STALE_PEER_MS);
+
+  // connect to new peers — deterministic: lower id initiates
+  for(const pid of activeIds){
+    if(!state.connections.has(pid)){
+      const initiator = state.peerId < pid;
+      createPeerConnection(pid, initiator);
+    }
+  }
+  // clean up peers who left
+  for(const pid of Array.from(state.connections.keys())){
+    if(!activeIds.includes(pid)){
+      closePeerConnection(pid);
+    }
+  }
+}
+
+function renderPeopleList(){
+  const list = document.getElementById('peopleList');
+  const now = Date.now();
+  const rows = [['(you) '+state.name, true]];
+  Object.entries(state.peers).forEach(([pid, info])=>{
+    if(pid === state.peerId) return;
+    const online = now - info.ts <= STALE_PEER_MS;
+    if(online) rows.push([info.name, true]);
+  });
+  list.innerHTML = rows.map(([nm])=>
+    '<div class="person-row"><div class="av">'+esc((nm||'?').trim()[0]?.toUpperCase()||'?')+'</div><div>'+esc(nm)+'</div><div class="st"></div></div>'
+  ).join('') || '<p style="color:var(--cream-dim);font-size:0.85rem;">Just you, for now.</p>';
+}
+
+/* ---------------- signaling (via shared storage inbox) ---------------- */
+async function sendSignal(toId, msg){
+  const key = 'room:'+state.roomCode+':inbox:'+toId;
+  for(let attempt=0; attempt<2; attempt++){
+    const raw = await storeGet(key, true);
+    let list = [];
+    try{ list = raw ? JSON.parse(raw) : []; }catch(e){ list = []; }
+    list.push({ from: state.peerId, ts: Date.now(), ...msg });
+    if(list.length > 40) list = list.slice(-40);
+    const res = await storeSet(key, JSON.stringify(list), true);
+    if(res) return;
+  }
+}
+
+async function pollInbox(){
+  const key = 'room:'+state.roomCode+':inbox:'+state.peerId;
+  const raw = await storeGet(key, true);
+  if(!raw) return;
+  let list = [];
+  try{ list = JSON.parse(raw); }catch(e){ return; }
+  const fresh = list.filter(m => m.ts > state.lastInboxTs);
+  if(fresh.length === 0) return;
+  state.lastInboxTs = Math.max(...list.map(m=>m.ts));
+
+  for(const msg of fresh){
+    try{ await handleSignalMessage(msg); }catch(e){ /* ignore one bad message */ }
+  }
+}
+
+async function handleSignalMessage(msg){
+  const pid = msg.from;
+  let pc = state.connections.get(pid);
+  if(msg.type === 'offer'){
+    if(!pc) pc = createPeerConnection(pid, false);
+    await pc.setRemoteDescription(new RTCSessionDescription(msg.data));
+    flushPendingCandidates(pc, pid);
+    const answer = await pc.createAnswer();
+    await pc.setLocalDescription(answer);
+    await sendSignal(pid, { type:'answer', data: answer });
+  } else if(msg.type === 'answer'){
+    if(pc && pc.signalingState !== 'stable'){
+      await pc.setRemoteDescription(new RTCSessionDescription(msg.data));
+      flushPendingCandidates(pc, pid);
+    }
+  } else if(msg.type === 'candidate'){
+    if(pc && pc.remoteDescription){
+      try{ await pc.addIceCandidate(new RTCIceCandidate(msg.data)); }catch(e){}
+    } else {
+      const arr = pc?._pendingCandidates || [];
+      arr.push(msg.data);
+      if(pc) pc._pendingCandidates = arr;
+    }
+  }
+}
+function flushPendingCandidates(pc, pid){
+  const arr = pc._pendingCandidates || [];
+  arr.forEach(c => pc.addIceCandidate(new RTCIceCandidate(c)).catch(()=>{}));
+  pc._pendingCandidates = [];
+}
+
+/* ---------------- peer connections ---------------- */
+function createPeerConnection(pid, initiator){
+  const pc = new RTCPeerConnection({ iceServers: STUN_SERVERS });
+  pc._pendingCandidates = [];
+  state.connections.set(pid, pc);
+  ensureRemoteTile(pid, state.peers[pid]?.name);
+
+  const tracks = getOutgoingStream().getTracks();
+  tracks.forEach(t => pc.addTrack(t, getOutgoingStream()));
+
+  pc.onicecandidate = (e)=>{ if(e.candidate) sendSignal(pid, { type:'candidate', data: e.candidate.toJSON() }); };
+  pc.ontrack = (e)=>{ attachRemoteStream(pid, e.streams[0]); };
+  pc.onconnectionstatechange = ()=>{
+    if(pc.connectionState === 'connected') setTileState(pid, 'good');
+    if(pc.connectionState === 'failed' || pc.connectionState === 'disconnected') setTileState(pid, 'bad');
+  };
+
+  if(initiator){
+    pc.createOffer().then(offer=>{
+      pc.setLocalDescription(offer);
+      sendSignal(pid, { type:'offer', data: offer });
+    });
+  }
+  return pc;
+}
+function closePeerConnection(pid){
+  const pc = state.connections.get(pid);
+  if(pc){ pc.getSenders().forEach(s=>{}); pc.close(); }
+  state.connections.delete(pid);
+  removeRemoteTile(pid);
+}
+function getOutgoingStream(){
+  return state.sharing && state.screenStream ? state.screenStream : state.localStream;
+}
+
+/* ---------------- controls ---------------- */
+function toggleMic(){
+  state.audioOn = !state.audioOn;
+  state.localStream.getAudioTracks().forEach(t => t.enabled = state.audioOn);
+  document.getElementById('btnMic').classList.toggle('off', !state.audioOn);
+  document.getElementById('btnMic').textContent = state.audioOn ? '🎙️' : '🔇';
+}
+function toggleCam(){
+  state.videoOn = !state.videoOn;
+  state.localStream.getVideoTracks().forEach(t => t.enabled = state.videoOn);
+  document.getElementById('btnCam').classList.toggle('off', !state.videoOn);
+  document.getElementById('btnCam').textContent = state.videoOn ? '🎥' : '📵';
+}
+async function toggleScreenShare(){
+  if(!state.sharing){
+    try{
+      state.screenStream = await navigator.mediaDevices.getDisplayMedia({ video:true, audio:false });
+    }catch(e){ return; }
+    state.sharing = true;
+    document.getElementById('btnShare').classList.add('off');
+    replaceOutgoingTrack(state.screenStream.getVideoTracks()[0]);
+    state.screenStream.getVideoTracks()[0].onended = ()=>{ if(state.sharing) toggleScreenShare(); };
+  } else {
+    state.sharing = false;
+    document.getElementById('btnShare').classList.remove('off');
+    state.screenStream?.getTracks().forEach(t=>t.stop());
+    replaceOutgoingTrack(state.localStream.getVideoTracks()[0]);
+  }
+}
+function replaceOutgoingTrack(track){
+  state.connections.forEach(pc=>{
+    const sender = pc.getSenders().find(s=>s.track && s.track.kind==='video');
+    if(sender && track) sender.replaceTrack(track);
+  });
+}
+
+/* ---------------- side panel tabs ---------------- */
+function setSideTab(tab){
+  document.querySelectorAll('.side-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.querySelectorAll('.side-panel').forEach(p=>p.classList.toggle('active', p.dataset.panel===tab));
+  if(tab==='board') resizeBoardCanvas();
+}
+
+/* ---------------- chat ---------------- */
+async function sendChat(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  const key = 'room:'+state.roomCode+':chat';
+  const raw = await storeGet(key, true);
+  let list = [];
+  try{ list = raw ? JSON.parse(raw) : []; }catch(e){ list = []; }
+  list.push({ id: uid(), name: state.name, text, ts: Date.now() });
+  if(list.length > 200) list = list.slice(-200);
+  await storeSet(key, JSON.stringify(list), true);
+  pollChat();
+}
+async function pollChat(){
+  const raw = await storeGet('room:'+state.roomCode+':chat', true);
+  if(!raw) return;
+  let list = [];
+  try{ list = JSON.parse(raw); }catch(e){ return; }
+  const elList = document.getElementById('chatList');
+  const newOnes = list.filter(m => !state.chatSeen.has(m.id));
+  if(newOnes.length === 0) return;
+  if(elList.querySelector('.chat-empty')) elList.innerHTML = '';
+  newOnes.forEach(m=>{
+    state.chatSeen.add(m.id);
+    const row = document.createElement('div');
+    row.className = 'chat-msg';
+    row.innerHTML = '<div class="who">'+esc(m.name)+' <time>'+fmtTime(m.ts)+'</time></div><div>'+esc(m.text)+'</div>';
+    elList.appendChild(row);
+  });
+  elList.scrollTop = elList.scrollHeight;
+}
+
+/* ---------------- whiteboard ---------------- */
+let boardCtx, drawing=false, currentStroke=null;
+function resizeBoardCanvas(){
+  const canvas = document.getElementById('boardCanvas');
+  const ratio = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  if(rect.width === 0) return;
+  canvas.width = rect.width*ratio; canvas.height = rect.height*ratio;
+  boardCtx = canvas.getContext('2d');
+  boardCtx.scale(ratio, ratio);
+  redrawBoardFrom(state._lastBoardStrokes || []);
+}
+function setBoardColor(c, el){
+  state.boardColor = c;
+  document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+}
+function initBoard(){
+  const canvas = document.getElementById('boardCanvas');
+  const widthInput = document.getElementById('boardWidth');
+  function pos(e){
+    const r = canvas.getBoundingClientRect();
+    const cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+    return [Math.round(cx), Math.round(cy)];
+  }
+  function start(e){
+    drawing = true;
+    state.boardWidth = parseInt(widthInput.value,10);
+    currentStroke = { id: uid(), color: state.boardColor, width: state.boardWidth, points:[pos(e)], ts: Date.now() };
+  }
+  function move(e){
+    if(!drawing) return;
+    e.preventDefault();
+    const p = pos(e);
+    const prev = currentStroke.points[currentStroke.points.length-1];
+    currentStroke.points.push(p);
+    drawSegment(prev, p, currentStroke.color, currentStroke.width);
+  }
+  async function end(){
+    if(!drawing) return;
+    drawing = false;
+    if(currentStroke && currentStroke.points.length > 1){
+      await pushStroke(currentStroke);
+    }
+    currentStroke = null;
+  }
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, {passive:true});
+  canvas.addEventListener('touchmove', move, {passive:false});
+  canvas.addEventListener('touchend', end);
+  window.addEventListener('resize', resizeBoardCanvas);
+}
+function drawSegment(a, b, color, width){
+  if(!boardCtx) return;
+  boardCtx.strokeStyle = color; boardCtx.lineWidth = width;
+  boardCtx.lineCap = 'round'; boardCtx.lineJoin = 'round';
+  boardCtx.beginPath(); boardCtx.moveTo(a[0],a[1]); boardCtx.lineTo(b[0],b[1]); boardCtx.stroke();
+}
+function redrawBoardFrom(strokes){
+  if(!boardCtx) return;
+  const canvas = document.getElementById('boardCanvas');
+  boardCtx.clearRect(0,0,canvas.width,canvas.height);
+  strokes.forEach(s=>{
+    for(let i=1;i<s.points.length;i++) drawSegment(s.points[i-1], s.points[i], s.color, s.width);
+  });
+}
+async function pushStroke(stroke){
+  const key = 'room:'+state.roomCode+':board';
+  const raw = await storeGet(key, true);
+  let list = [];
+  try{ list = raw ? JSON.parse(raw) : []; }catch(e){ list = []; }
+  list.push(stroke);
+  if(list.length > 400) list = list.slice(-400);
+  await storeSet(key, JSON.stringify(list), true);
+  state._lastBoardStrokes = list;
+  state.boardSig = list.length + ':' + (list[list.length-1]?.id || '');
+}
+async function pollBoard(){
+  const raw = await storeGet('room:'+state.roomCode+':board', true);
+  let list = [];
+  try{ list = raw ? JSON.parse(raw) : []; }catch(e){ list = []; }
+  const sig = list.length + ':' + (list[list.length-1]?.id || '');
+  if(sig === state.boardSig) return;
+  state.boardSig = sig;
+  state._lastBoardStrokes = list;
+  redrawBoardFrom(list);
+}
+async function clearBoard(){
+  await storeSet('room:'+state.roomCode+':board', JSON.stringify([]), true);
+  state._lastBoardStrokes = [];
+  state.boardSig = '0:';
+  redrawBoardFrom([]);
+}
+
+/* ---------------- files ---------------- */
+async function handleFilePick(e){
+  const file = e.target.files[0];
+  e.target.value = '';
+  if(!file) return;
+  if(file.size > 1.5*1024*1024){ alert('That file is over 1.5 MB — pick something smaller for this demo.'); return; }
+  const reader = new FileReader();
+  reader.onload = async ()=>{
+    const id = uid();
+    await storeSet('room:'+state.roomCode+':file:'+id, reader.result, true);
+    const idxKey = 'room:'+state.roomCode+':files-index';
+    const raw = await storeGet(idxKey, true);
+    let list = [];
+    try{ list = raw ? JSON.parse(raw) : []; }catch(err){ list = []; }
+    list.push({ id, name: file.name, size: file.size, type: file.type, uploader: state.name, ts: Date.now() });
+    if(list.length > 12) list = list.slice(-12);
+    await storeSet(idxKey, JSON.stringify(list), true);
+    pollFiles();
+  };
+  reader.readAsDataURL(file);
+}
+async function pollFiles(){
+  const raw = await storeGet('room:'+state.roomCode+':files-index', true);
+  let list = [];
+  try{ list = raw ? JSON.parse(raw) : []; }catch(e){ list = []; }
+  const el = document.getElementById('filesList');
+  if(list.length === 0){ el.innerHTML = ''; return; }
+  el.innerHTML = list.slice().reverse().map(f=>
+    '<div class="file-row"><div class="meta"><div class="nm">'+esc(f.name)+'</div><div class="sub">'+fmtBytes(f.size)+' · '+esc(f.uploader)+'</div></div>'
+    + '<button class="btn btn-ghost btn-sm" onclick="downloadFile(\''+f.id+'\',\''+esc(f.name).replace(/'/g,"\\'")+'\')">Get</button></div>'
+  ).join('');
+}
+async function downloadFile(id, name){
+  const data = await storeGet('room:'+state.roomCode+':file:'+id, true);
+  if(!data){ alert('That file is no longer available.'); return; }
+  const a = document.createElement('a');
+  a.href = data; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------------- leave ---------------- */
+async function leaveRoom(){
+  state.timers.forEach(t=>clearInterval(t));
+  state.timers = [];
+  state.connections.forEach(pc=>pc.close());
+  state.connections.clear();
+  state.localStream?.getTracks().forEach(t=>t.stop());
+  state.screenStream?.getTracks().forEach(t=>t.stop());
+  await storeDelete('room:'+state.roomCode+':peers:'+state.peerId, true).catch(()=>{});
+  try{
+    const raw = await storeGet('room:'+state.roomCode+':peers', true);
+    let map = raw ? JSON.parse(raw) : {};
+    delete map[state.peerId];
+    await storeSet('room:'+state.roomCode+':peers', JSON.stringify(map), true);
+  }catch(e){}
+  document.getElementById('videoGrid').innerHTML = '';
+  document.getElementById('liveRoom').classList.add('hidden');
+  document.getElementById('lobbyState').classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
